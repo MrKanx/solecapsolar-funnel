@@ -4,6 +4,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import CalendarModal from '@/components/CalendarModal.vue'
 import { trackMeta } from '@/utils/capi'
 import { trackStage } from '@/utils/ghl'
+import { getStoredFbParams } from '@/utils/fbclid'
 
 const router = useRouter()
 
@@ -102,10 +103,11 @@ const submitCapture = async () => {
     timestamp: new Date().toISOString(),
     page: 'video-capture',
     source: 'solecap-solar-funnel',
+    ...getStoredFbParams(),
   }
 
   try {
-    const webhookUrl = import.meta.env.VITE_WEBHOOK_REGISTRO
+    const webhookUrl = import.meta.env.VITE_WEBHOOK_REGISTRO ?? 'https://services.leadconnectorhq.com/hooks/dsDJIvLtfPylqdpLiZWF/webhook-trigger/p5fTyvEJOjffD9N8tFom'
     if (webhookUrl) {
       await fetch(webhookUrl, {
         method: 'POST',

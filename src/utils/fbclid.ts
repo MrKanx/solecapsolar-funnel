@@ -65,15 +65,28 @@ export function captureFbParams(): void {
 
 /**
  * Retorna todos los parámetros de atribución almacenados en esta sesión.
+ * Si faltan _fbc o _fbp, se intenta enriquecer desde las cookies generadas por Meta Pixel.
  */
 export function getStoredFbParams(): FbParams {
-  try {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw) as FbParams
-  } catch { /* ignorar */ }
-  return {
+  let data: FbParams = {
     fbclid: '', fbc: '', fbp: '',
     utm_source: '', utm_medium: '', utm_campaign: '',
     utm_content: '', utm_term: '', utm_id: '',
   }
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY)
+    if (raw) data = JSON.parse(raw) as FbParams
+  } catch { /* ignorar */ }
+
+  if (!data.fbc) {
+    const cookieFbc = getCookie('_fbc')
+    if (cookieFbc) data.fbc = cookieFbc
+    else if (data.fbclid) data.fbc = buildFbc(data.fbclid)
+  }
+  if (!data.fbp) {
+    const cookieFbp = getCookie('_fbp')
+    if (cookieFbp) data.fbp = cookieFbp
+  }
+
+  return data
 }

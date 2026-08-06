@@ -28,7 +28,9 @@
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '%VITE_META_PIXEL_ID%');
+    var rawPid = '%VITE_META_PIXEL_ID%';
+    var pixelId = (rawPid && !rawPid.startsWith('%')) ? rawPid : '1729460291396561';
+    fbq('init', pixelId);
     fbq('track', 'PageView');
     </script>
     <!-- Canonical -->
@@ -142,7 +144,7 @@
   </head>
   <body>
     <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=%VITE_META_PIXEL_ID%&ev=PageView&noscript=1"/></noscript>
+    src="https://www.facebook.com/tr?id=1729460291396561&ev=PageView&noscript=1"/></noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

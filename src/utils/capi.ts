@@ -7,10 +7,21 @@
 
 import { getStoredFbParams } from './fbclid'
 
-const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID
-const CAPI_TOKEN = import.meta.env.VITE_META_CAPI_TOKEN
+const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || '1729460291396561'
+const CAPI_TOKEN = import.meta.env.VITE_META_CAPI_TOKEN || ''
 const API_VERSION = 'v18.0'
 const DEFAULT_CURRENCY = 'USD'
+
+export function initMetaPixel(): void {
+  if (typeof window === 'undefined') return
+  const id = PIXEL_ID
+  if (id && (window as any).fbq) {
+    if (!(window as any)._meta_pixel_inited) {
+      ;(window as any).fbq('init', id)
+      ;(window as any)._meta_pixel_inited = true
+    }
+  }
+}
 
 async function sha256(message: string): Promise<string> {
   if (!message) return ''
@@ -142,6 +153,7 @@ export function trackMeta(
   params?: Record<string, unknown>,
   options?: { eventID?: string; userData?: CapiUserData; testEventCode?: string }
 ): void {
+  initMetaPixel()
   const eventId = options?.eventID || `evt_${Date.now()}_${Math.random().toString(36).slice(2)}`
   const metaParams = {
     ...(params || {}),
