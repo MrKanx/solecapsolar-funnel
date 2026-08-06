@@ -119,13 +119,22 @@ ${califica ? '✅ CALIFICA' : '❌ NO CALIFICA — Consumo eléctrico por debajo
 
   trackStage('cualificacion_completada', payload)
 
-  const calificacionWebhook = import.meta.env.VITE_WEBHOOK_CALIFICACION ?? 'https://services.leadconnectorhq.com/hooks/dsDJIvLtfPylqdpLiZWF/webhook-trigger/p5fTyvEJOjffD9N8tFom'
+  const calificacionWebhook = import.meta.env.VITE_WEBHOOK_CALIFICACION ?? 'https://services.leadconnectorhq.com/hooks/dsDJIvLtfPylqdpLiZWF/webhook-trigger/6aaffZlVCCA29W1mXTFV'
   if (calificacionWebhook) {
-    await fetch(calificacionWebhook, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }).catch(() => {})
+    try {
+      await fetch(calificacionWebhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+    } catch {
+      await fetch(calificacionWebhook, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(payload),
+      }).catch(() => {})
+    }
   }
 
   trackMeta(

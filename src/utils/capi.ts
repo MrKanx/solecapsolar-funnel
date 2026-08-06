@@ -8,7 +8,7 @@
 import { getStoredFbParams } from './fbclid'
 
 const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || '1729460291396561'
-const CAPI_TOKEN = import.meta.env.VITE_META_CAPI_TOKEN || ''
+const CAPI_TOKEN = import.meta.env.VITE_META_CAPI_TOKEN || 'EAATNdEq2kmEBR8vDmxeGDPHAuUG1HH6SlBNfH7QvrEjxeIZAIVYlh7w3pVRKh9svOPlXSdN8sDZA5AXi8nSFrpZBgHN4F5bIGInugxfzE8URODpS22FMQ1kOBJplfWWiC0zGTI1PZBYpF8wkj6JaWbaCfs4waXak6xLa5RtFZAEOM32nunQC35KZCcslAQPHlQswZDZD'
 const API_VERSION = 'v18.0'
 const DEFAULT_CURRENCY = 'USD'
 
@@ -141,7 +141,19 @@ export async function sendCapiEvent(options: CapiEventOptions): Promise<void> {
       }
     )
   } catch {
-    // silent fail
+    try {
+      await fetch(
+        `https://graph.facebook.com/${API_VERSION}/${PIXEL_ID}/events?access_token=${CAPI_TOKEN}`,
+        {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload),
+        }
+      )
+    } catch {
+      // silent fail
+    }
   }
 }
 
@@ -168,5 +180,5 @@ export function trackMeta(
     userData: options?.userData,
     customData: metaParams as CapiCustomData,
     testEventCode: options?.testEventCode,
-  })
+  }).catch(() => {})
 }
