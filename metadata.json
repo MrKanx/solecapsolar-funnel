@@ -1,0 +1,6 @@
+{
+  "name": "Solecap Solar — VSL Funnel",
+  "description": "Funnel VSL y agendamiento de citas para Solecap Solar",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

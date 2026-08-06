@@ -1,0 +1,84 @@
+// Solecap Solar — Ingeniería Fotovoltaica de Alto Rendimiento
+$SS-NAVY:    #0A1628;   // Deep Navy — Brand principal / estabilidad
+$SS-BLUE:    #0077B6;   // Energy Blue — Secundario / confianza técnica
+$SS-SUN:     #F5A623;   // Sun Gold — Acento solar premium
+$SS-ORANGE:  #F27D14;   // Solar Orange — Energía / impacto
+$SS-RED:     #E85D04;   // Solar Ember — CTAs y urgencia
+$SS-DARK:    #0A1628;   // Texto oscuro
+$SS-LIGHT:   #FFF8F0;   // Fondo claro cálido
+$SS-SURFACE: #FFFCF8;   // Superficies/cards
+
+// Urgency / inmediatez
+$SS-URGENT:        #E85D04;
+$SS-URGENT-DARK:   #C44A00;
+$SS-URGENT-LIGHT:  #FFB088;
+$SS-URGENT-BG:     #FFF0E8;
+
+// Aliases legacy Quick Solutions (mantienen compatibilidad con código existente)
+$QS-NAVY:    $SS-NAVY;
+$QS-BLUE:    $SS-BLUE;
+$QS-GOLD:    $SS-SUN;
+$QS-RED:     $SS-RED;
+$QS-DARK:    $SS-DARK;
+$QS-LIGHT:   $SS-LIGHT;
+$QS-SURFACE: $SS-SURFACE;
+$QS-URGENT:        $SS-URGENT;
+$QS-URGENT-DARK:   $SS-URGENT-DARK;
+$QS-URGENT-LIGHT:  $SS-URGENT-LIGHT;
+$QS-URGENT-BG:     $SS-URGENT-BG;
+
+// Aliases legacy Aluvicopp (mantienen compatibilidad)
+$ALU-NAVY:    $SS-NAVY;
+$ALU-BLUE:    $SS-BLUE;
+$ALU-SILVER:  #8E9CB2;
+$ALU-RED:     $SS-RED;
+$ALU-DARK:    $SS-DARK;
+$ALU-LIGHT:   $SS-LIGHT;
+$ALU-SURFACE: $SS-SURFACE;
+$ALU-URGENT:        $SS-URGENT;
+$ALU-URGENT-DARK:   $SS-URGENT-DARK;
+$ALU-URGENT-LIGHT:  $SS-URGENT-LIGHT;
+$ALU-URGENT-BG:     $SS-URGENT-BG;
+
+// Aliases legacy Bakano (mantienen compatibilidad — no usar para código nuevo)
+$BAKANO-PINK:   $SS-SUN;
+$BAKANO-DARK:   $SS-DARK;
+$BAKANO-LIGHT:  $SS-LIGHT;
+$BAKANO-PURPLE: $SS-BLUE;
+$BAKANO-GREEN:  #8E9CB2;
+$BAKANO-PRIMARY: $SS-NAVY;
+
+// Aliases legacy Ale Barreto (mantienen compatibilidad)
+$AB-WOOD:     #8E9CB2;
+$AB-EARTH:    $SS-BLUE;
+$AB-FOREST:   $SS-NAVY;
+$AB-SAGE:     #8E9CB2;
+$AB-CREAM:    $SS-LIGHT;
+$AB-WHITE:    #ffffff;
+$AB-URGENT:        $SS-URGENT;
+$AB-URGENT-DARK:   $SS-URGENT-DARK;
+$AB-URGENT-LIGHT:  $SS-URGENT-LIGHT;
+$AB-URGENT-BG:     $SS-URGENT-BG;
+
+// OS Aliases (para mantener compatibilidad con código existente)
+$OS-RED:    $SS-RED;
+$OS-NAVY:   $SS-NAVY;
+$OS-BLUE:   $SS-BLUE;
+$OS-DARK:   $SS-DARK;
+$OS-ORANGE: $SS-ORANGE;
+
+// Colores base
+$white: #ffffff;
+$text-light: #f5f5f5;
+$overlay-wood: rgba($SS-NAVY, 0.1);
+
+// Colores adicionales para UI
+$gray-100: #f8f9fa;
+$gray-200: #e9ecef;
+$gray-300: #dee2e6;
+$gray-400: #ced4da;
+$gray-500: #adb5bd;
+$gray-600: #6c757d;
+$gray-700: #495057;
+$gray-800: #343a40;
+$gray-900: #212529;
